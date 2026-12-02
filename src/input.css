@@ -15,3 +15,65 @@
 html { scroll-behavior: smooth; }
 body { margin: 0; }
 button, input { font: inherit; }
+
+/* <pp-icon> (public/app.js) - mesmas regras do Pega Plantao Modern. */
+@layer base {
+    pp-icon {
+        display: inline-flex;
+        width: 1.25rem;
+        height: 1.25rem;
+        flex-shrink: 0;
+    }
+
+    pp-icon > svg {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+/* Cor do icone a partir das cores do DS: <pp-icon ... color="secondary">.
+   Valores: primary, secondary, tertiary, cyan, gray, green, red, white,
+   black - ou "custom" com style="--pp-icon-color: ..." para qualquer cor.
+   Troca so a cor principal do SVG (#1678DC, ou o branco das variantes
+   monocromaticas) e mantem os detalhes coloridos (alertas em vermelho,
+   avisos em amarelo). Com tone="solid" o icone inteiro fica numa cor so. */
+@layer components {
+    pp-icon[color] {
+        --pp-icon-color: currentColor;
+        color: var(--pp-icon-color);
+    }
+
+    pp-icon[color="primary"] { --pp-icon-color: var(--pp-palette-primary-500); }
+    pp-icon[color="secondary"] { --pp-icon-color: var(--pp-palette-secondary-500); }
+    pp-icon[color="tertiary"] { --pp-icon-color: var(--pp-palette-tertiary-500); }
+    pp-icon[color="cyan"] { --pp-icon-color: var(--pp-palette-cyan-500); }
+    pp-icon[color="gray"] { --pp-icon-color: var(--pp-palette-gray-500); }
+    pp-icon[color="green"] { --pp-icon-color: var(--pp-palette-green-500); }
+    pp-icon[color="red"] { --pp-icon-color: var(--pp-palette-red-500); }
+    pp-icon[color="white"] { --pp-icon-color: var(--pp-palette-white); }
+    pp-icon[color="black"] { --pp-icon-color: var(--pp-palette-black); }
+
+    pp-icon[color] svg [fill="#1678dc" i] {
+        fill: var(--pp-icon-color);
+    }
+
+    pp-icon[color] svg [stroke="#1678dc" i] {
+        stroke: var(--pp-icon-color);
+    }
+
+    pp-icon[color]:is([monochrome]:not([monochrome="false"]), [data-monochrome]:not([data-monochrome="false"])) svg :is([fill="white" i], [fill="#fff" i], [fill="#ffffff" i]) {
+        fill: var(--pp-icon-color);
+    }
+
+    pp-icon[color]:is([monochrome]:not([monochrome="false"]), [data-monochrome]:not([data-monochrome="false"])) svg :is([stroke="white" i], [stroke="#fff" i], [stroke="#ffffff" i]) {
+        stroke: var(--pp-icon-color);
+    }
+
+    pp-icon[color][tone="solid"] svg [fill]:not([fill="none"]) {
+        fill: var(--pp-icon-color);
+    }
+
+    pp-icon[color][tone="solid"] svg [stroke]:not([stroke="none"]) {
+        stroke: var(--pp-icon-color);
+    }
+}

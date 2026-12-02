@@ -74,6 +74,79 @@
                 </div>
             </section>
 
+            <section class="border-t border-pp-palette-black/15 bg-pp-palette-white" aria-labelledby="icon-colors-title">
+                <div class="mx-auto max-w-360 px-5 py-14 lg:px-10 lg:py-20">
+                    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-end">
+                        <div>
+                            <p class="text-xs font-medium tracking-widest text-pp-palette-black/50"
+                                data-i18n="iconography.cor">COR</p>
+                            <h2 id="icon-colors-title" class="mt-2 text-4xl font-medium tracking-tight text-pp-palette-black"
+                                data-i18n="iconography.cores-do-icone">Cores do ícone</h2>
+                        </div>
+                        <p class="text-sm leading-normal text-pp-palette-black/55"
+                            data-i18n="iconography.o-atributo-color-troca">O atributo color troca a cor principal do
+                            ícone (#1678DC) por uma cor do DS e mantém os detalhes semânticos.</p>
+                    </div>
+                    <div class="mt-10 grid grid-cols-2 gap-px border border-pp-palette-black/15 bg-pp-palette-black/15 sm:grid-cols-4">
+                        <div class="flex flex-col items-center gap-4 bg-pp-palette-white p-6">
+                            <pp-icon type="sidebarandtopbar" name="notification" color="primary" class="size-10"></pp-icon>
+                            <code class="font-mono text-xs text-pp-palette-black/60">color="primary"</code>
+                        </div>
+                        <div class="flex flex-col items-center gap-4 bg-pp-palette-white p-6">
+                            <pp-icon type="sidebarandtopbar" name="notification" color="secondary" class="size-10"></pp-icon>
+                            <code class="font-mono text-xs text-pp-palette-black/60">color="secondary"</code>
+                        </div>
+                        <div class="flex flex-col items-center gap-4 bg-pp-palette-white p-6">
+                            <pp-icon type="sidebarandtopbar" name="notification" color="tertiary" class="size-10"></pp-icon>
+                            <code class="font-mono text-xs text-pp-palette-black/60">color="tertiary"</code>
+                        </div>
+                        <div class="flex flex-col items-center gap-4 bg-pp-palette-white p-6">
+                            <pp-icon type="sidebarandtopbar" name="notification" color="cyan" class="size-10"></pp-icon>
+                            <code class="font-mono text-xs text-pp-palette-black/60">color="cyan"</code>
+                        </div>
+                        <div class="flex flex-col items-center gap-4 bg-pp-palette-white p-6">
+                            <pp-icon type="sidebarandtopbar" name="notification" color="gray" class="size-10"></pp-icon>
+                            <code class="font-mono text-xs text-pp-palette-black/60">color="gray"</code>
+                        </div>
+                        <div class="flex flex-col items-center gap-4 bg-pp-palette-white p-6">
+                            <pp-icon type="sidebarandtopbar" name="notification" color="green" class="size-10"></pp-icon>
+                            <code class="font-mono text-xs text-pp-palette-black/60">color="green"</code>
+                        </div>
+                        <div class="flex flex-col items-center gap-4 bg-pp-palette-white p-6">
+                            <pp-icon type="sidebarandtopbar" name="notification" color="red" class="size-10"></pp-icon>
+                            <code class="font-mono text-xs text-pp-palette-black/60">color="red"</code>
+                        </div>
+                        <div class="flex flex-col items-center gap-4 bg-pp-palette-white p-6">
+                            <pp-icon type="sidebarandtopbar" name="notification" color="black" class="size-10"></pp-icon>
+                            <code class="font-mono text-xs text-pp-palette-black/60">color="black"</code>
+                        </div>
+                    </div>
+                    <div class="mt-px grid gap-px border border-t-0 border-pp-palette-black/15 bg-pp-palette-black/15 sm:grid-cols-3">
+                        <div class="flex flex-col items-center gap-4 bg-pp-palette-white p-6">
+                            <pp-icon type="tools" name="lock" color="custom" tone="solid" class="size-10"
+                                style="--pp-icon-color: var(--pp-palette-primary-700)"></pp-icon>
+                            <code class="text-center font-mono text-xs text-pp-palette-black/60">color="custom" tone="solid"<br />--pp-icon-color: var(--pp-palette-primary-700)</code>
+                        </div>
+                        <div class="flex flex-col items-center gap-4 bg-pp-palette-white p-6">
+                            <pp-icon type="sidebarandtopbar" name="notification" color="custom" class="size-10"
+                                style="--pp-icon-color: var(--pp-palette-tertiary-700)"></pp-icon>
+                            <code class="text-center font-mono text-xs text-pp-palette-black/60">color="custom"<br />--pp-icon-color: var(--pp-palette-tertiary-700)</code>
+                        </div>
+                        <div class="flex flex-col items-center gap-4 bg-pp-palette-primary-500 p-6">
+                            <pp-icon type="sidebarandtopbar" name="notification" color="white" class="size-10"></pp-icon>
+                            <code class="font-mono text-xs text-pp-palette-white/80">color="white"</code>
+                        </div>
+                    </div>
+                    <pre class="mt-8 overflow-x-auto rounded-xl bg-pp-palette-black p-6 font-mono text-xs leading-relaxed text-pp-palette-white"><code>&lt;pp-icon type="sidebar" name="calendar" color="secondary"&gt;&lt;/pp-icon&gt;
+&lt;pp-icon type="tools" name="lock" color="red" tone="solid"&gt;&lt;/pp-icon&gt;
+&lt;pp-icon type="tools" name="lock" color="custom" tone="solid"
+          style="--pp-icon-color: var(--pp-palette-primary-700)"&gt;&lt;/pp-icon&gt;</code></pre>
+                    <p class="mt-4 text-sm leading-normal text-pp-palette-black/55" data-i18n="iconography.use-tone-solid-para">
+                        Use tone="solid" para pintar o ícone inteiro numa cor só — necessário em ícones cuja cor
+                        principal não é o azul #1678DC, como o cadeado.</p>
+                </div>
+            </section>
+
             <section class="border-t border-pp-palette-black/15 bg-pp-palette-secondary-50"
                 aria-labelledby="usage-title">
                 <div class="mx-auto max-w-360 px-5 py-14 lg:px-10 lg:py-20">

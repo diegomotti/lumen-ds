@@ -1,3 +1,99 @@
+/* ------------------------------------------------------------------------
+   <pp-icon> - injeta os SVGs de /assets/icons (mesma API do Pega Plantao Modern).
+
+   O catalogo /icons.json resolve type + name (+ filled / monochrome) para o
+   arquivo SVG. Cores do DS via atributo color (ver src/input.css):
+
+   <pp-icon type="sidebar" name="calendar" class="size-6"></pp-icon>
+   <pp-icon type="tools" name="lock" color="secondary"></pp-icon>
+   <pp-icon type="tools" name="lock" color="custom" tone="solid"
+            style="--pp-icon-color: var(--pp-palette-primary-700)"></pp-icon>
+   ------------------------------------------------------------------------ */
+const ICON_DIRECTORY = "/assets/icons/";
+const iconSvgCache = new Map();
+let iconManifestPromise;
+
+function loadIconManifest() {
+    iconManifestPromise ??= fetch("/icons.json")
+        .then((response) => (response.ok ? response.json() : []))
+        .catch(() => []);
+    return iconManifestPromise;
+}
+
+function loadIconSvg(file) {
+    if (!iconSvgCache.has(file)) {
+        iconSvgCache.set(file, fetch(ICON_DIRECTORY + encodeURIComponent(file))
+            .then((response) => (response.ok ? response.text() : ""))
+            .catch(() => ""));
+    }
+    return iconSvgCache.get(file);
+}
+
+function pickIcon(manifest, icon, type, filled, monochrome) {
+    const iconName = (icon ?? "").toLowerCase();
+    const typeName = type ? type.toLowerCase() : null;
+    const matchesType = (item) => !typeName || item.type.toLowerCase() === typeName;
+    return manifest.find((item) => item.icon.toLowerCase() === iconName && matchesType(item) && item.filled === filled && item.monochrome === monochrome)
+        ?? manifest.find((item) => item.icon.toLowerCase() === iconName && matchesType(item))
+        ?? null;
+}
+
+function booleanAttribute(element, ...names) {
+    for (const name of names) {
+        const value = element.getAttribute(name);
+        if (value !== null) return value === "true" || value === "";
+    }
+    return undefined;
+}
+
+class PpIcon extends HTMLElement {
+    static observedAttributes = ["name", "type", "filled", "monochrome", "data-monochrome", "stroke-width"];
+
+    #request = 0;
+
+    connectedCallback() {
+        this.render();
+    }
+
+    attributeChangedCallback() {
+        if (this.isConnected) this.render();
+    }
+
+    async render() {
+        const request = ++this.#request;
+        const name = this.getAttribute("name") ?? "";
+        const type = this.getAttribute("type") ?? undefined;
+        const filled = booleanAttribute(this, "filled") ?? false;
+        const monochrome = booleanAttribute(this, "monochrome", "data-monochrome") ?? false;
+        const icon = name.replace(/^type-.+?--icon-/, "").replace(/--.*$/, "").replace(/\.svg$/, "");
+
+        const manifest = await loadIconManifest();
+        if (request !== this.#request) return;
+
+        const entry = pickIcon(manifest, icon, type, filled, monochrome) ?? pickIcon(manifest, icon, undefined, filled, monochrome);
+        const markup = entry ? await loadIconSvg(entry.file) : "";
+        if (request !== this.#request) return;
+
+        const template = document.createElement("template");
+        template.innerHTML = markup.trim();
+        const svg = template.content.querySelector("svg");
+        if (!svg) {
+            this.replaceChildren();
+            return;
+        }
+
+        svg.setAttribute("aria-hidden", "true");
+        svg.setAttribute("focusable", "false");
+        const strokeWidth = this.getAttribute("stroke-width");
+        if (strokeWidth) svg.setAttribute("stroke-width", strokeWidth);
+        this.replaceChildren(svg);
+    }
+}
+
+if (!customElements.get("pp-icon")) {
+    customElements.define("pp-icon", PpIcon);
+}
+
 let tokens = [];
 let toastTimeout;
 let figmaIcons = [];
